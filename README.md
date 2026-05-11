@@ -1,6 +1,6 @@
-# nf-meta-hlatyping2epp_peptide
+# nf-meta-hlatyping2epp
 
-Minimal Nextflow connector that reads [nf-core/hlatyping](https://github.com/nf-core/hlatyping) immunotype output and emits a samplesheet consumable by [bmds-tue/nf-meta-mhcquant2epp_peptide](https://github.com/bmds-tue/nf-meta-mhcquant2epp_peptide).
+Minimal Nextflow connector that reads [nf-core/hlatyping](https://github.com/nf-core/hlatyping) immunotype output and emits a samplesheet consumable by [bmds-tue/nf-meta-mhcquant2epp](https://github.com/bmds-tue/nf-meta-mhcquant2epp).
 
 ## Usage
 
@@ -28,7 +28,7 @@ nextflow run https://github.com/bmds-tue/nf-meta-hlatyping2epp \
 | `alleles` | `typing` column with `HLA-` stripped from each `;`-delimited token. |
 | `mhc_class` | Derived from the first allele's gene letter via an explicit whitelist: `A`/`B`/`C`/`E`/`F`/`G` → `I`; any gene starting with `D` (`DRB1`, `DPB1`, `DQB1`, …) → `II`. Unknown gene letters cause the workflow to fail with `Unknown HLA gene letter: '…'`. |
 
-The output is the exact three-column shape that `mhcquant2epp_peptide` accepts as its `--samplesheet` param.
+The output is the exact three-column shape that `mhcquant2epp` accepts as its `--samplesheet` param.
 
 ## Test
 
