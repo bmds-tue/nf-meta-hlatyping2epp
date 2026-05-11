@@ -5,7 +5,7 @@ Minimal Nextflow connector that reads [nf-core/hlatyping](https://github.com/nf-
 ## Usage
 
 ```bash
-nextflow run https://github.com/bmds-tue/nf-meta-hlatyping2epp_peptide \
+nextflow run https://github.com/bmds-tue/nf-meta-hlatyping2epp \
   --hlatyping_outdir <path/to/hlatyping/results> \
   --outdir          <out>
 ```
