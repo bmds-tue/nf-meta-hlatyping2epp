@@ -1,0 +1,29 @@
+nextflow_pipeline {
+
+    name "Test hlatyping2epp_peptide emits samplesheet for mhcquant2epp_peptide"
+    script "main.nf"
+
+    test("transforms typing TSVs into samplesheet with HLA- stripped and mhc_class derived") {
+
+        when {
+            params {
+                hlatyping_outdir = "${projectDir}/test/testdata"
+                outdir           = "${launchDir}/results"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def out = path("${launchDir}/results/samplesheet.csv")
+            assert out.exists()
+
+            def lines = out.readLines().sort()
+            // header + 3 fixture rows
+            assert lines.size() == 4
+            assert lines.any { it == 'sample,alleles,mhc_class' }
+            assert lines.any { it == 'PBMC007_B,A*02:01;A*31:01;B*18:01;B*40:01,I' }
+            assert lines.any { it == 'PBMC009_A,A*24:02;A*32:01;B*07:02;B*14:02,I' }
+            assert lines.any { it == 'SAMPLE_C2,DRB1*01:01;DQB1*02:01,II' }
+        }
+    }
+}
